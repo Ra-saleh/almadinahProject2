@@ -1,0 +1,134 @@
+/* =========================
+   يبر / خيبر - Theme فقط
+   (نفس التصميم، اختلاف ألوان + خلفية)
+   ========================= */
+
+:root{
+  /* صورة الخلفية (غيّري المسار للصورة اللي بتختارينها) */
+  --city-bg: url("../../images/khaybar-bg2.jpg");
+
+  /* ألوان مستوحاة من البازلت + الرمل + واحة */
+  --primary: #2F3A3B;        /* فحمي/بازلت */
+  --primary-dark: #1F2627;   /* أغمق للهوفر والظلال */
+  --accent: #4E6B57;         /* أخضر واحة خفيف (للتمييز البسيط) */
+
+  --beige: #F4EBDD;          /* بيج رملي فاتح */
+  --beige-2: #E9DDC8;        /* بيج أغمق بسيط */
+  --text: #142322;           /* لون نص غامق مناسب */
+
+  /* طبقة الشفافية فوق الخلفية (تعطي إحساس فحمي رايق مثل صور المدينة السابقة) */
+  --bg-overlay: rgba(25, 30, 30, 0.48);
+
+  /* كروت المحتوى (بيج شفاف) */
+  --card: rgba(244, 235, 221, 0.78);
+  --card-border: rgba(255, 255, 255, 0.30);
+
+  /* حالة الهوفر للكروت */
+  --card-hover: rgba(233, 221, 200, 0.88);
+
+  /* ظلال */
+  --shadow: 0 14px 34px rgba(0,0,0,0.18);
+  --shadow-soft: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   خلفية الصفحة (نفس نظام المدن)
+   ========================= */
+body{
+  color: var(--text);
+  background-image:
+    linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+    var(--city-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* =========================
+   الشريط العلوي + الفوتر
+   (يفترض عندك نفس كلاساته في المدن السابقة)
+   ========================= */
+.navbar{
+  background: rgba(47, 58, 59, 0.92);   /* --primary لكن بشفافية */
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(10px);
+}
+
+.footer{
+  background: rgba(47, 58, 59, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+/* روابط التنقل (الحبوب) */
+.nav a{
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.nav a:hover{
+  background: rgba(255,255,255,0.22);
+  border-color: rgba(255,255,255,0.20);
+}
+
+/* =========================
+   الكروت (معلومات/مميزات/معالم/أخبار/تواصل..)
+   ========================= */
+.info-card,
+.highlight,
+.landmark,
+.stat-card,
+.news-card,
+.contact-card{
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(6px);
+}
+
+/* هوفر للكروت (بيج أغمق شوي) */
+.hover-rise:hover{
+  background: rgba(208, 207, 205, 0.756);
+  border-color: rgba(47, 58, 59, 0.22);
+  box-shadow: var(--shadow);
+}
+
+/* عناوين الأقسام فوق الخلفية */
+.section-head h2{
+  color: rgba(255,255,255,0.92);
+}
+.section-head p{
+  color: rgba(255,255,255,0.80);
+}
+
+/* =========================
+   زر "ابدأ الرحلة" + ظله
+   ========================= */
+.start-btn{
+  background: var(--primary-dark);
+  box-shadow: 0 10px 24px rgba(31, 38, 39, 0.35);
+}
+.start-btn:hover{
+  background: var(--primary);
+  box-shadow: 0 14px 30px rgba(31, 38, 39, 0.42);
+}
+
+/* =========================
+   مربعات الأرقام (icon-number)
+   ========================= */
+.icon-number{
+  color: #fff;
+  background: rgba(31, 38, 39, 0.55);        /* فحمي شفاف */
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.highlight:hover .icon-number{
+  background: var(--accent);                  /* لمسة واحة */
+  border-color: rgba(255,255,255,0.25);
+  transform: scale(1.08);
+}
+
+/* زر للأعلى */
+.to-top{
+  background: rgba(47, 58, 59, 0.95);
+  box-shadow: var(--shadow-soft);
+}

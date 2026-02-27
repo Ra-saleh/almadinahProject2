@@ -1,0 +1,682 @@
+/* =========================================================
+   1) CSS Variables (ألوان/ظلال/خلفيات) - تسهّل التعديل لاحقاً
+   ========================================================= */
+:root{
+  /* خلفية المدينة */
+  --city-bg: url("../../images/bg.jpg");
+
+  /* ألوان أساسية */
+  --green: #4F5F4E;
+  --green-dark:  #3E4D3D;
+
+  /* نصوص */
+  --text: rgba(20,35,25,0.92);
+
+  /* Overlay فوق الصورة (يتحكم بوضوح الخلفية) */
+  --bg-overlay: rgba(53, 78, 63, 0.62);
+
+  /* زجاجية البطاقات */
+  --card-bg: rgba(244,238,225,0.82);
+  --card-border: rgba(79,95,78,0.15);
+
+  /* زجاجية الهيرو */
+  --hero-card-bg: rgba(255,255,255,0.08);
+  --hero-card-border: rgba(255,255,255,0.18);
+
+  /* ظلال */
+  --shadow: 0 14px 34px rgba(0,0,0,0.14);
+  --shadow-soft: 0 10px 22px rgba(0,0,0,0.10);
+
+  /* قياسات */
+  --container: 1150px;
+  --radius-lg: 22px;
+  --radius-md: 18px;
+}
+
+/* =========================================================
+   2) Reset / Base
+   ========================================================= */
+*{ box-sizing: border-box; }
+
+html{
+  scroll-behavior: smooth; /* سكرول ناعم للروابط */
+}
+
+html, body{
+  height: 100%;
+}
+
+body{
+  padding-top: 74px;
+  margin: 0;
+  font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+  color: var(--text);
+
+  /* خلفية واحدة ثابتة: Overlay + صورة */
+  background-image:
+    linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+    var(--city-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* =========================================================
+   3) Navbar
+   ========================================================= */
+/* NAVBAR ثابت فوق */
+.navbar{
+  position: fixed;   /* بدل sticky */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+
+  background: rgba(46, 86, 62, 0.92);   /* أخضر قريب من الصورة */
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-soft);
+}
+
+.nav-wrap{
+  width: min(var(--container), 92%);
+  margin: 0 auto;
+  padding: 12px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+}
+
+.brand-text strong{
+  display: block;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.brand-text small{
+  opacity: .9;
+  font-weight: 600;
+}
+
+/* زر القائمة للجوال */
+.menu-btn{
+  display: none;
+  border: 0;
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  font-size: 22px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.nav{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav a{
+  color: #fff;
+  text-decoration: none;
+
+  padding: 8px 14px;
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.14);
+
+  transition: transform 160ms ease, background 160ms ease, border 160ms ease;
+}
+
+.nav a:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.20);
+}
+
+/* =========================================================
+   4) Hero (بدون خلفية إضافية — تعتمد على خلفية الـ body)
+   ========================================================= */
+.hero{
+  /* مساحة تغطي الشاشة تقريباً بعد النافبار */
+  min-height: calc(100vh - 62px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 0;
+
+  /* مهم: نخليه شفاف حتى ما تتكرر الصورة */
+  background: transparent;
+
+  /* لو عندك ::before قديم ممكن تشيله، ما نحتاجه هنا */
+}
+
+.hero-inner{
+  width: min(var(--container), 92%);
+  display: flex;
+  justify-content: center;
+}
+
+.hero-card{
+  width: min(680px, 100%);
+  text-align: center;
+
+  background: var(--hero-card-bg);
+  border: 1px solid var(--hero-card-border);
+  backdrop-filter: blur(10px);
+
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  color: #fff;
+
+  box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+}
+
+.pill{
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.16);
+  font-weight: 700;
+}
+
+.hero-card h1{
+  margin: 0 0 10px;
+  font-size: 48px;
+  line-height: 1.15;
+}
+
+.hero-sub{
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 1.9;
+  opacity: .95;
+}
+
+.hero-actions{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* =========================================================
+   5) Buttons
+   ========================================================= */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 18px;
+  border-radius: 14px;
+  border: 0;
+
+  cursor: pointer;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.btn:hover{ transform: translateY(-1px); }
+
+/* زر أساسي */
+.btn.primary{
+  background: var(--green-dark);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(30,86,49,0.35);
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn.primary:hover{
+  background: var(--green);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(30,86,49,0.45);
+}
+
+/* زر "ابدأ الرحلة" لو تستخدمينه */
+.start-btn{
+  display: block;
+  margin: 0 auto;
+
+  background: var(--green);
+  color: #fff;
+
+  border: none;
+  padding: 12px 28px;
+
+  font-size: 16px;
+  font-weight: 800;
+  border-radius: 14px;
+
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 6px 18px rgba(30,86,49,0.35);
+}
+.start-btn:hover{
+  background: var(--green-dark);
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(30,86,49,0.45);
+}
+
+/* =========================================================
+   6) Page + Sections
+   ========================================================= */
+.page{
+  position: relative;
+  padding: 34px 0 10px;
+}
+
+.section{
+  width: min(var(--container), 92%);
+  margin: 0 auto 18px;
+  padding: 18px 0;
+}
+
+.section-head{ margin-bottom: 12px; }
+
+.section-head h2{
+  margin: 0 0 6px;
+  color: rgba(255,255,255,0.90); /* أبيض واضح فوق الخلفية */
+  font-size: 30px;
+}
+
+.section-head p{
+  margin: 0;
+  color: rgba(255,255,255,0.70);
+  line-height: 1.8;
+}
+
+/* =========================================================
+   7) Shared UI Helpers (Hover / Reveal)
+   ========================================================= */
+.hover-rise{
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+.hover-rise:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  background: rgba(159, 174, 159, 0.53);
+  border-color: rgba(148, 164, 148, 0.75);
+}
+
+/* عناصر تظهر تدريجياً (لجافاسكربت reveal) */
+.reveal{
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+.reveal.active{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   8) Cards (قاعدة موحدة لكل البطاقات)
+   ========================================================= */
+.info-card,
+.highlight,
+.landmark,
+.stat-card,
+.news-card,
+.contact-card{
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow: var(--shadow-soft);
+  transition: all 0.25s ease;
+}
+
+
+
+/* توحيد لون النص داخل البطاقات */
+.info-card p,
+.highlight p,
+.landmark-body p,
+.news-card p,
+.contact-card p{
+  color: var(--text);
+}
+
+.info-card:hover h3,
+.highlight:hover h3,
+.landmark:hover h3{
+  color: var(--green-dark);
+}
+
+/* =========================================================
+   9) Layouts (Grids)
+   ========================================================= */
+.grid-2{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.highlights{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.landmarks-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.stats-row{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.news-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.contact-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* =========================================================
+   10) Components Details
+   ========================================================= */
+/* Info Card */
+.info-card{ padding: 18px; }
+.info-card h3{
+  margin: 0 0 8px;
+  color: var(--green-dark);
+}
+.info-card p{
+  margin: 0;
+  line-height: 1.9;
+}
+
+/* Highlights */
+.highlight{
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.highlight .icon{
+  width: 42px;
+  height: 42px;
+  border-radius: 16px;
+  background: rgba(30,86,49,0.12);
+  border: 1px solid rgba(30,86,49,0.18);
+}
+.highlight h3{
+  margin: 0 0 6px;
+  color: var(--green-dark);
+}
+.highlight p{
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* رقم داخل أيقونة (إذا تستخدمينه) */
+.icon-number{
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 900;
+  font-size: 18px;
+
+  color: var(--green-dark);
+  background: rgba(30,86,49,0.15);
+  border: 1px solid rgba(30,86,49,0.25);
+
+  transition: all 0.3s ease;
+}
+.highlight:hover .icon-number{
+  background: var(--green-dark);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* Landmarks */
+.landmark{ overflow: hidden; }
+
+.img-wrap{ overflow: hidden; }
+.img-wrap img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 260ms ease;
+}
+.landmark:hover .img-wrap img{ transform: scale(1.06); }
+
+.landmark-body{ padding: 14px 16px 16px; }
+.landmark-body h3{
+  margin: 0 0 6px;
+  color: var(--green-dark);
+  font-size: 20px;
+}
+.landmark-body p{
+  margin: 0;
+  line-height: 1.85;
+}
+.note{
+  margin: 10px 0 0;
+  font-size: 13px;
+  opacity: .9;
+}
+
+/* Stats */
+.stat-card{
+  padding: 16px;
+  text-align: center;
+}
+.counter{
+  font-weight: 900;
+  font-size: 34px;
+  color: var(--green-dark);
+  margin: 4px 0 6px;
+}
+.stat-label{
+  font-weight: 600;
+}
+
+/* News */
+.news-card{ padding: 16px; }
+
+.news-top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.badge{
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(30,86,49,0.14);
+  border: 1px solid rgba(30,86,49,0.18);
+  color: var(--green-dark);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.date{
+  font-size: 13px;
+  opacity: .85;
+}
+
+.news-card h3{
+  margin: 0 0 8px;
+  color: var(--green-dark);
+  font-size: 18px;
+}
+
+.news-card p{
+  margin: 0 0 12px;
+  line-height: 1.85;
+}
+
+.news-btn{
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+
+  padding: 10px 12px;
+  border-radius: 14px;
+
+  background: var(--green-dark);
+  color: #fff;
+  font-weight: 900;
+
+  transition: filter 160ms ease, transform 160ms ease;
+}
+.news-btn:hover{
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+/* Popup (نافذة الأخبار) */
+.news-popup{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.news-popup[hidden]{ display: none !important; }
+
+.news-popup-inner{
+  width: min(620px, 92%);
+  background: rgba(245,240,230,0.98);
+  border: 1px solid rgba(30,86,49,0.18);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.news-popup-inner h3{
+  margin: 0 0 8px;
+  color: var(--green-dark);
+}
+.news-popup-inner p{
+  margin: 0 0 12px;
+  line-height: 1.9;
+}
+
+/* Contact */
+.contact-card{
+  padding: 16px;
+  text-align: center;
+}
+.contact-card h3{
+  margin: 0 0 6px;
+  color: var(--green-dark);
+}
+.contact-card p{
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   11) Footer
+   ========================================================= */
+.footer{
+  margin-top: 8px;
+  background: rgba(30, 86, 49, 0.92);
+  color: #fff;
+  padding: 16px 0;
+  backdrop-filter: blur(8px);
+}
+.footer-inner{
+  width: min(var(--container), 92%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* =========================================================
+   12) To Top Button
+   ========================================================= */
+.to-top{
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+
+  border: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+
+  background: rgba(30, 86, 49, 0.95);
+  color: #fff;
+
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+
+  opacity: 0;
+  transform: translateY(8px);
+  transition: 0.25s;
+}
+.to-top.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   13) Responsive
+   ========================================================= */
+@media (max-width: 980px){
+  .grid-2{ grid-template-columns: 1fr; }
+  .highlights{ grid-template-columns: 1fr; }
+  .landmarks-grid{ grid-template-columns: 1fr; }
+  .news-grid{ grid-template-columns: 1fr; }
+  .stats-row{ grid-template-columns: 1fr; }
+  .contact-grid{ grid-template-columns: 1fr; }
+
+  .hero-card h1{ font-size: 38px; }
+}
+
+@media (max-width: 760px){
+  .menu-btn{ display: inline-block; }
+
+  .nav{
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(0,0,0,0.12);
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .nav.open{ display: flex; }
+
+  .hero-card h1{ font-size: 34px; }
+}
