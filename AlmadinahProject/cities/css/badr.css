@@ -1,0 +1,199 @@
+/* =========================================================
+   BADR (بدر) - Theme CSS
+   نفس الهيكلة، اختلاف ألوان + خلفية فقط
+========================================================= */
+
+:root{
+  /* Background image (غيريها لبدر) */
+  --city-bg: url("../../images/badr-bg.jpg");
+
+  /* Palette: Petrol / Navy sand (يناسب بدر) */
+  --green:      #1f4b4e;  /* اللون الأساسي (أزرق بترولي) */
+  --green-dark: #15363a;  /* أغمق للتأكيد/الهوفر */
+  --text:       #0c1f22;  /* لون النص الداكن */
+
+  /* Beige cards (خفيفة وشفافة) */
+  --beige:      #f3efe6;
+  --beige-2:    #e7decf;
+
+  /* شفافية الخلفية فوق الصورة */
+  --bg-overlay: rgba(23, 41, 43, 0.48);
+
+  /* كروت و حدودها */
+  --card:        rgba(243, 239, 230, 0.78);
+  --card-border: rgba(243, 239, 230, 0.40);
+
+  /* ظلال */
+  --shadow:       0 14px 34px rgba(0,0,0,0.16);
+  --shadow-soft:  0 10px 22px rgba(0,0,0,0.12);
+
+  /* ظلال خاصة للأزرار/العناصر */
+  --btn-shadow:   0 10px 24px rgba(21,54,58,0.35);
+  --btn-shadow-h: 0 14px 30px rgba(21,54,58,0.45);
+}
+
+/* ============ Global background ============ */
+html, body { height: 100%; }
+
+body{
+  margin:0;
+  font-family:'Tajawal', Tahoma, Arial, sans-serif;
+  color: var(--text);
+
+  /* صورة واحدة ثابتة + طبقة شفافة */
+  background-image:
+    linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+    var(--city-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* الهيرو بدون صورة ثانية (عشان ما تتكرر الخلفية) */
+.hero{ background: transparent !important; }
+
+/* ============ Navbar (ثابت) ============ */
+.navbar{
+    
+  position: fixed; /* ثابت أعلى الصفحة مع السكرول */
+  top: 0;
+  z-index: 100;
+
+  background: rgba(31, 75, 78, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* روابط الناف */
+.nav a{
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.nav a:hover{
+  background: rgba(255,255,255,0.22);
+  border-color: rgba(255,255,255,0.22);
+}
+
+/* ============ Hero card ============ */
+.hero-card{
+  color:#fff;
+  background: rgba(0,0,0,0.28);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+}
+
+/* زر ابدأ الرحلة */
+.start-btn,
+.btn.primary{
+  background: var(--green-dark);
+  color:#fff;
+  box-shadow: var(--btn-shadow);
+}
+.start-btn:hover,
+.btn.primary:hover{
+  background: var(--green);
+  transform: translateY(-2px);
+  box-shadow: var(--btn-shadow-h);
+}
+
+/* ============ Sections headings (فوق الخلفية) ============ */
+.section-head h2{
+  color: rgba(255,255,255,0.92);
+}
+.section-head p{
+  color: rgba(255,255,255,0.78);
+}
+
+/* ============ Cards (بيج شفاف) ============ */
+.info-card,
+.highlight,
+.landmark,
+.stat-card,
+.news-card,
+.contact-card{
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+  border-radius: 18px;
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.info-card h3,
+.highlight h3,
+.landmark-body h3,
+.news-card h3,
+.contact-card h3{
+  color: var(--green-dark);
+}
+
+.info-card p,
+.highlight p,
+.landmark-body p,
+.news-card p,
+.contact-card p{
+  color: rgba(12,31,34,0.90);
+}
+
+/* Hover للكروت */
+.hover-rise{
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+.hover-rise:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: rgba(31,75,78,0.22);
+  background: rgba(205, 198, 178, 0.712);
+}
+
+/* مربعات الأرقام (لو عندك .icon-number) */
+.icon-number{
+  background: rgba(31,75,78,0.12);
+  border: 1px solid rgba(31,75,78,0.22);
+  color: var(--green-dark);
+}
+.highlight:hover .icon-number{
+  background: var(--green-dark);
+  color:#fff;
+}
+
+/* Badge */
+.badge{
+  background: rgba(31,75,78,0.10);
+  border: 1px solid rgba(31,75,78,0.18);
+  color: var(--green-dark);
+}
+
+/* زر الأخبار */
+.news-btn{
+  background: var(--green-dark);
+}
+.news-btn:hover{
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+/* ============ Footer ============ */
+.footer{
+  background: rgba(31, 75, 78, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* زر للأعلى */
+.to-top{
+  background: rgba(31, 75, 78, 0.95);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ============ Responsive (كما هو غالباً عندك) ============ */
+@media (max-width: 760px){
+  .nav{
+    background: rgba(0,0,0,0.12);
+  }
+}
